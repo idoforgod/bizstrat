@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { BusinessPlan } from '../lib/schema';
-import { Printer, Share2 } from 'lucide-react';
+import { Printer, RotateCcw } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { format } from 'date-fns';
 
@@ -68,9 +68,12 @@ export default function ReportView({ data, resetAnalysis }: ReportViewProps) {
         <header className="border-b-4 border-black pb-6 mb-10">
            <div className="flex justify-between items-start mb-4">
               <span className="text-[#f37321] text-xs font-bold uppercase tracking-wider">Business Strategy Report</span>
-              <div className="flex gap-2 text-gray-400 no-print">
+              <div className="flex gap-4 text-gray-400 no-print">
                  <button onClick={handlePrint} className="hover:text-black flex items-center gap-1 text-xs">
                     <Printer size={16} /> Print
+                 </button>
+                 <button onClick={resetAnalysis} className="hover:text-[#f37321] flex items-center gap-1 text-xs font-medium">
+                    <RotateCcw size={16} /> 새로운 분석
                  </button>
               </div>
            </div>

@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { GoogleGenAI, Schema, Type } from "@google/genai";
 
+export const maxDuration = 60;
+export const runtime = 'nodejs';
+
 // Reconstruct schema manually for the SDK (Schema object type) to match Zod
 // Note: We use the manual schema definition here because the SDK expects its own Type enum.
 // In a production app, we might write a utility to convert Zod to this schema automatically.
@@ -282,11 +285,11 @@ export async function POST(req: NextRequest) {
   try {
     const { inputData, mimeType } = await req.json();
 
-    if (!process.env.API_KEY) {
+    if (!process.env.GEMINI_API_KEY) {
       return NextResponse.json({ error: "API Key is missing." }, { status: 500 });
     }
 
-    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
     
     const systemInstruction = `
       You are a world-class Business Strategy Consultant AI. 
